@@ -2,6 +2,8 @@
   "name": "Facebook Account Checker API",
   "brand": "eKYC Pro",
   "repository": "ekycpro/facebook-account-checker-api",
+  "description": "Synchronous Facebook account registration checks by phone number or email address.",
+  "official_site": "https://ekycpro.com",
   "landing_page": "https://ekycpro.com/tools/facebook",
   "canonical_docs": "https://docs.ekycpro.com/facebook-number-checker",
   "base_url": "https://api.ekycpro.com",
@@ -19,6 +21,7 @@
       "type": "facebook",
       "name": "Facebook Phone Checker",
       "inputKind": "phone",
+      "docs_url": "https://docs.ekycpro.com/facebook-number-checker",
       "fields": [
         "id",
         "identifier",
@@ -32,6 +35,7 @@
       "type": "facebook_email",
       "name": "Facebook Email Checker",
       "inputKind": "email",
+      "docs_url": "https://docs.ekycpro.com/facebook-email-checker",
       "fields": [
         "id",
         "identifier",
@@ -43,5 +47,7 @@
     }
   ],
   "pricing_url": "https://ekycpro.com/pricing",
-  "last_reviewed": "2026-08-17"
+  "maintainer": "eKYC Pro",
+  "license": "MIT",
+  "last_reviewed": "2026-08-18"
 }

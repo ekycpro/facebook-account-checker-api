@@ -1,13 +1,33 @@
-# Facebook Account Checker API
+# eKYC Pro Facebook Account Checker API
+> Official synchronous Facebook registration-check examples for phone numbers and email addresses.
 
-> Check Facebook account registration by phone number or email with a synchronous response.
+## Canonical resources
+- [Product page](https://ekycpro.com/tools/facebook): Facebook account checker for phone and email input.
+- [Phone API documentation](https://docs.ekycpro.com/facebook-number-checker): Canonical `facebook` phone-input contract.
+- [Email API documentation](https://docs.ekycpro.com/facebook-email-checker): Canonical `facebook_email` contract.
+- [GitHub repository](https://github.com/ekycpro/facebook-account-checker-api): Official multi-language examples and OpenAPI contract.
+- [Dashboard](https://dashboard.ekycpro.com/api-keys): Account and API-key management.
+- [Pricing](https://ekycpro.com/pricing): Current product pricing.
 
-Official landing page: https://ekycpro.com/tools/facebook
-Documentation: https://docs.ekycpro.com/facebook-number-checker
-API base: https://api.ekycpro.com
-Authentication: X-API-Key
-Products: facebook, facebook_email
-Examples: Python, Node.js, Go, Java, C#, PHP, JavaScript, Shell
-Pricing: https://ekycpro.com/pricing
+## Product facts
+- Brand: eKYC Pro.
+- API base URL: https://api.ekycpro.com.
+- Authentication: X-API-Key request header.
+- Processing: synchronous JSON response.
+- `facebook`: accepts one E.164 phone number.
+- `facebook_email`: accepts one valid email address.
+- Examples: Python, Node.js, Go, Java, C#, PHP, JavaScript, Shell.
 
-Use JSON `POST /v1/check`. `facebook` accepts an E.164 phone number; `facebook_email` accepts an email address. A determined response has `success=true` and data fields `id`, `identifier`, `registered`, `billed`, `cost`, and `cost_usd`, plus top-level `pricingStrategy` and `transactionId`. An undetermined `success=false` response is not a confirmed negative. Server examples read `EKYCPRO_API_KEY`.
+## Integration contract
+- Send JSON `POST /v1/check` with `service_type` and `identifier`.
+- A determined response has `success=true` and data fields `id`, `identifier`, `registered`, `billed`, `cost`, and `cost_usd`.
+- Top-level determined-response fields include `pricingStrategy` and `transactionId`.
+- An undetermined response has `success=false` and is not a confirmed negative result.
+- Use `GET /v1/balance` to retrieve the current account balance.
+
+## Security and usage
+- Read the API key from the `EKYCPRO_API_KEY` environment variable.
+- Never expose an API key in production browser code.
+- Process only identifiers you are authorized to verify.
+
+Last reviewed: 2026-08-18.

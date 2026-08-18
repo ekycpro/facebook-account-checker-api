@@ -3,6 +3,15 @@ info:
   title: Facebook Account Checker API
   version: 1.0.0
   description: Check Facebook account registration by phone number or email with a synchronous response.
+  contact:
+    name: eKYC Pro
+    url: https://ekycpro.com/tools/facebook
+  license:
+    name: MIT
+    url: https://opensource.org/license/mit
+externalDocs:
+  description: eKYC Pro API documentation for phone and email products
+  url: https://docs.ekycpro.com/
 servers:
   - url: https://api.ekycpro.com
 security:

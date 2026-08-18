@@ -1,21 +1,26 @@
-# Facebook Account Checker API
+# Facebook Account Checker API — Phone & Email | eKYC Pro
 
-Check Facebook account registration by phone number or email with a synchronous response.
+The **eKYC Pro Facebook Account Checker API** verifies Facebook account presence by phone number or email address. It provides a synchronous JSON response through one endpoint, using `service_type=facebook` for E.164 phone numbers and `service_type=facebook_email` for email addresses. This is the official eKYC Pro example repository, with integrations in eight languages.
 
-- **Landing page:** https://ekycpro.com/tools/facebook
-- **API base:** `https://api.ekycpro.com`
+- **Product page:** https://ekycpro.com/tools/facebook
+- **Phone API documentation:** https://docs.ekycpro.com/facebook-number-checker
+- **Email API documentation:** https://docs.ekycpro.com/facebook-email-checker
+- **API base URL:** `https://api.ekycpro.com`
 - **Authentication:** `X-API-Key`
-- **Documentation:** https://docs.ekycpro.com/facebook-number-checker
 - **Get an API key:** https://dashboard.ekycpro.com/api-keys
 
-## Products
+## What does the eKYC Pro Facebook Account Checker verify?
 
-| service_type | Product | Input |
-|---|---|---|
-| `facebook` | Facebook Phone Checker | phone |
-| `facebook_email` | Facebook Email Checker | email |
+The API checks whether a submitted phone number or email address has a detectable Facebook account-registration signal. A determined result has `success=true` and a boolean `registered` value. An undetermined result has `success=false` and must not be interpreted as “not registered.” The endpoint returns the result synchronously and does not provide Facebook profile data, private content, or account access.
 
-## Single check
+| Product code | Input | Processing mode | Primary result |
+|---|---|---|---|
+| `facebook` | E.164 phone number | Synchronous | `registered` |
+| `facebook_email` | Valid email address | Synchronous | `registered` |
+
+## How do I check a Facebook account by phone number?
+
+Send JSON to `POST /v1/check` with `service_type=facebook` and an E.164 phone number:
 
 ```bash
 curl -X POST 'https://api.ekycpro.com/v1/check' \
@@ -24,7 +29,7 @@ curl -X POST 'https://api.ekycpro.com/v1/check' \
   -d '{"service_type":"facebook","identifier":"+14155550100"}'
 ```
 
-Success response (amounts are returned by the API; this repository does not hard-code product pricing):
+A determined result uses this response structure. Amounts are returned by the API; this repository does not hard-code product pricing.
 
 ```json
 {
@@ -42,7 +47,9 @@ Success response (amounts are returned by the API; this repository does not hard
 }
 ```
 
-For an email address, change both the product and identifier:
+## How do I check a Facebook account by email?
+
+Use the same endpoint with `service_type=facebook_email` and a valid email address:
 
 ```bash
 curl -X POST 'https://api.ekycpro.com/v1/check' \
@@ -51,35 +58,20 @@ curl -X POST 'https://api.ekycpro.com/v1/check' \
   -d '{"service_type":"facebook_email","identifier":"alice@example.com"}'
 ```
 
-## Response fields
-
-### Facebook Phone Checker
+The phone and email products share the same response fields:
 
 | Field | Description |
 |---|---|
 | `id` | Unique check identifier. |
-| `identifier` | Normalized identifier that was checked. |
-| `registered` | Whether the identifier is registered. |
-| `billed` | Whether this result was billed. |
+| `identifier` | Normalized phone number or email address that was checked. |
+| `registered` | Whether a registration signal was detected. |
+| `billed` | Whether the determined result was billed. |
 | `cost` | Charged amount in internal micros. |
 | `cost_usd` | Charged amount expressed in USD. |
 
-The top-level response also contains `success`, `pricingStrategy`, and `transactionId`. On an error, `success=false`, `error` explains the failure, and `data` is omitted. An undetermined HTTP `200` response is not a negative result: it has `success=false`, `error="unable to verify identifier"`, and is not billed.
+The top-level response also contains `success`, `pricingStrategy`, and `transactionId`. An undetermined HTTP `200` response has `success=false`, an explanatory `error`, no result `data`, and is not a confirmed negative.
 
-### Facebook Email Checker
-
-| Field | Description |
-|---|---|
-| `id` | Unique check identifier. |
-| `identifier` | Normalized identifier that was checked. |
-| `registered` | Whether the identifier is registered. |
-| `billed` | Whether this result was billed. |
-| `cost` | Charged amount in internal micros. |
-| `cost_usd` | Charged amount expressed in USD. |
-
-Failed or undetermined checks are not confirmed negative results. Respect HTTP and business error codes, and retry only rate-limited or transient failures.
-
-## Status codes and retry policy
+## How should errors and retries be handled?
 
 | HTTP | Meaning | Recommended handling |
 |---:|---|---|
@@ -89,16 +81,49 @@ Failed or undetermined checks are not confirmed negative results. Respect HTTP a
 | `402` | Insufficient balance | Add balance before retrying. |
 | `500` | Server error | Retry with capped exponential backoff. |
 
-Phone input must use E.164 format. Email input must be a valid email address. Keep the API key on a trusted server and read it from `EKYCPRO_API_KEY`; never commit it or expose it in production browser code.
+Keep the API key on a trusted server and read it from `EKYCPRO_API_KEY`. Never commit it or expose it in production browser code. `GET /v1/balance` uses the same API key and returns the current account balance; its documented responses are defined in [`openapi.yaml`](openapi.yaml).
 
-`GET /v1/balance` uses the same API key and returns `{ "balance": 12.34 }`, where the value is the current USD balance. It can also return `401`, `404`, or `502` as documented in `openapi.yaml`.
+## Runnable examples in eight languages
 
-## Runnable examples
+| Language | Example |
+|---|---|
+| Python | [`examples/python`](examples/python) |
+| Node.js | [`examples/nodejs`](examples/nodejs) |
+| Go | [`examples/go`](examples/go) |
+| Java | [`examples/java`](examples/java) |
+| C# | [`examples/csharp`](examples/csharp) |
+| PHP | [`examples/php`](examples/php) |
+| JavaScript (browser) | [`examples/javascript`](examples/javascript) |
+| Shell / curl | [`examples/shell`](examples/shell) |
 
-Clients are available for [Python](examples/python), [Node.js](examples/nodejs), [Go](examples/go), [Java](examples/java), [C#](examples/csharp), [PHP](examples/php), [JavaScript](examples/javascript), and [Shell](examples/shell). Server-side examples read `EKYCPRO_API_KEY` from the environment. Python and Node.js also accept `SERVICE_TYPE` and `IDENTIFIER`, so the same example covers phone and email.
+Server-side examples read `EKYCPRO_API_KEY` from the environment. Python and Node.js also accept `SERVICE_TYPE` and `IDENTIFIER`, so the same client covers phone and email checks.
 
-## Pricing and responsible use
+## Frequently asked questions
 
-See https://ekycpro.com/pricing for current pricing. Use the API only for identifiers you are authorized to process and comply with applicable privacy laws and platform terms. Facebook and Meta trademarks belong to their respective owners; no affiliation or endorsement is implied.
+### Is `success=false` the same as `registered=false`?
 
-_Last reviewed: 2026-08-17_
+No. `registered=false` inside a successful result is a determined negative. `success=false` means the service could not determine the result and must not be treated as a confirmed negative.
+
+### Can one request check both phone and email?
+
+No. Submit one identifier and one matching `service_type` per request: `facebook` for phone or `facebook_email` for email.
+
+### Where can I find current pricing?
+
+See the [eKYC Pro pricing page](https://ekycpro.com/pricing). Pricing is intentionally not fixed in this repository.
+
+## Official resources and responsible use
+
+- **Product:** https://ekycpro.com/tools/facebook
+- **Phone API documentation:** https://docs.ekycpro.com/facebook-number-checker
+- **Email API documentation:** https://docs.ekycpro.com/facebook-email-checker
+- **Dashboard and API keys:** https://dashboard.ekycpro.com/api-keys
+- **Pricing:** https://ekycpro.com/pricing
+- **OpenAPI contract:** [`openapi.yaml`](openapi.yaml)
+- **License:** [MIT](LICENSE) for the sample code
+
+Use this API only for identifiers you are authorized to process and comply with applicable privacy laws and platform terms. Facebook and Meta trademarks belong to their respective owners; no affiliation or endorsement is implied.
+
+---
+
+*Last reviewed: 2026-08-18 · Maintained by eKYC Pro. Canonical product page: https://ekycpro.com/tools/facebook*
