@@ -1,0 +1,47 @@
+{
+  "name": "Facebook Account Checker API",
+  "brand": "eKYC Pro",
+  "repository": "ekycpro/facebook-account-checker-api",
+  "landing_page": "https://ekycpro.com/tools/facebook",
+  "canonical_docs": "https://docs.ekycpro.com/facebook-number-checker",
+  "base_url": "https://api.ekycpro.com",
+  "auth": {
+    "type": "api_key",
+    "header": "X-API-Key"
+  },
+  "mode": "sync",
+  "endpoints": {
+    "check": { "method": "POST", "path": "/v1/check" },
+    "balance": { "method": "GET", "path": "/v1/balance" }
+  },
+  "products": [
+    {
+      "type": "facebook",
+      "name": "Facebook Phone Checker",
+      "inputKind": "phone",
+      "fields": [
+        "id",
+        "identifier",
+        "registered",
+        "billed",
+        "cost",
+        "cost_usd"
+      ]
+    },
+    {
+      "type": "facebook_email",
+      "name": "Facebook Email Checker",
+      "inputKind": "email",
+      "fields": [
+        "id",
+        "identifier",
+        "registered",
+        "billed",
+        "cost",
+        "cost_usd"
+      ]
+    }
+  ],
+  "pricing_url": "https://ekycpro.com/pricing",
+  "last_reviewed": "2026-08-17"
+}

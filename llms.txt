@@ -1,0 +1,13 @@
+# Facebook Account Checker API
+
+> Check Facebook account registration by phone number or email with a synchronous response.
+
+Official landing page: https://ekycpro.com/tools/facebook
+Documentation: https://docs.ekycpro.com/facebook-number-checker
+API base: https://api.ekycpro.com
+Authentication: X-API-Key
+Products: facebook, facebook_email
+Examples: Python, Node.js, Go, Java, C#, PHP, JavaScript, Shell
+Pricing: https://ekycpro.com/pricing
+
+Use JSON `POST /v1/check`. `facebook` accepts an E.164 phone number; `facebook_email` accepts an email address. A determined response has `success=true` and data fields `id`, `identifier`, `registered`, `billed`, `cost`, and `cost_usd`, plus top-level `pricingStrategy` and `transactionId`. An undetermined `success=false` response is not a confirmed negative. Server examples read `EKYCPRO_API_KEY`.

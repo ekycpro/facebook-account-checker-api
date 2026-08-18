@@ -1,0 +1,73 @@
+openapi: 3.0.3
+info:
+  title: Facebook Account Checker API
+  version: 1.0.0
+  description: Check Facebook account registration by phone number or email with a synchronous response.
+servers:
+  - url: https://api.ekycpro.com
+security:
+  - ApiKeyAuth: []
+paths:
+  /v1/check:
+    post:
+      summary: Check one identifier
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [service_type, identifier]
+              properties:
+                service_type: { type: string, enum: [facebook, facebook_email] }
+                identifier: { type: string }
+      responses:
+        '200':
+          description: Determined result, or an unbilled undetermined result with success=false
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CheckEnvelope' }
+        '400': { description: Invalid input }
+        '401': { description: Invalid API key }
+        '402': { description: Insufficient balance }
+        '500': { description: Server error }
+  /v1/balance:
+    get:
+      summary: Read account balance
+      responses:
+        '200':
+          description: Current account balance in USD
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Balance' }
+        '401': { description: Invalid API key }
+        '404': { description: API key is not linked to an account }
+        '502': { description: Balance service unavailable }
+components:
+  securitySchemes:
+    ApiKeyAuth: { type: apiKey, in: header, name: X-API-Key }
+  schemas:
+    Balance:
+      type: object
+      required: [balance]
+      properties:
+        balance: { type: number, format: double }
+    CheckEnvelope:
+      type: object
+      required: [success, pricingStrategy, transactionId]
+      properties:
+        success: { type: boolean }
+        data: { $ref: '#/components/schemas/CheckResult' }
+        error: { type: string }
+        pricingStrategy: { type: string, enum: [PAY, FREE] }
+        transactionId: { type: string }
+    CheckResult:
+      type: object
+      required: [id, identifier, registered, billed, cost, cost_usd]
+      properties:
+        id: { type: string }
+        identifier: { type: string }
+        registered: { type: boolean }
+        billed: { type: boolean }
+        cost: { type: integer, format: int64 }
+        cost_usd: { type: number, format: double }
