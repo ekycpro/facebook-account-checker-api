@@ -1,6 +1,6 @@
 # Facebook Account Checker API — Phone & Email | eKYC Pro
 
-The **eKYC Pro Facebook Account Checker API** verifies Facebook account presence by phone number or email address. It provides a synchronous JSON response through one endpoint, using `service_type=facebook` for E.164 phone numbers and `service_type=facebook_email` for email addresses. This is the official eKYC Pro example repository, with integrations in eight languages.
+The **eKYC Pro Facebook Account Checker API** verifies Facebook account presence by phone number or email address. It provides a synchronous JSON response through one endpoint, using `service_type=facebook` for E.164 phone numbers and `service_type=facebook_email` for email addresses. This is the official eKYC Pro example repository, with integrations in seven languages.
 
 - **Product page:** https://ekycpro.com/tools/facebook
 - **Phone API documentation:** https://docs.ekycpro.com/facebook-number-checker
@@ -83,7 +83,7 @@ The top-level response also contains `success`, `pricingStrategy`, and `transact
 
 Keep the API key on a trusted server and read it from `EKYCPRO_API_KEY`. Never commit it or expose it in production browser code. `GET /v1/balance` uses the same API key and returns the current account balance; its documented responses are defined in [`openapi.yaml`](openapi.yaml).
 
-## Runnable examples in eight languages
+## Runnable examples in seven languages
 
 | Language | Example |
 |---|---|
@@ -93,7 +93,6 @@ Keep the API key on a trusted server and read it from `EKYCPRO_API_KEY`. Never c
 | Java | [`examples/java`](examples/java) |
 | C# | [`examples/csharp`](examples/csharp) |
 | PHP | [`examples/php`](examples/php) |
-| JavaScript (browser) | [`examples/javascript`](examples/javascript) |
 | Shell / curl | [`examples/shell`](examples/shell) |
 
 Server-side examples read `EKYCPRO_API_KEY` from the environment. Python and Node.js also accept `SERVICE_TYPE` and `IDENTIFIER`, so the same client covers phone and email checks.

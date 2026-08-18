@@ -16,7 +16,7 @@
 - Processing: synchronous JSON response.
 - `facebook`: accepts one E.164 phone number.
 - `facebook_email`: accepts one valid email address.
-- Examples: Python, Node.js, Go, Java, C#, PHP, JavaScript, Shell.
+- Examples: Python, Node.js, Go, Java, C#, PHP, Shell.
 
 ## Integration contract
 - Send JSON `POST /v1/check` with `service_type` and `identifier`.
