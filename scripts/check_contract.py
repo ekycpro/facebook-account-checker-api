@@ -11,26 +11,19 @@ def check():
  for name,ep in m.get('endpoints',{}).items():
   assert ep['method'].lower() in spec['paths'].get(ep['path'],{}),f'Endpoint mismatch: {name}'
  products=m.get('products',[])
- if m['mode']=='async' and products:
-  props=spec['paths']['/v1/tasks']['post']['requestBody']['content']['multipart/form-data']['schema']['properties']
-  codes={x.get('task_type',x.get('type')) for x in products}
-  assert 'tg_username_full' not in codes,'Retired task type advertised'
-  assert set(props['task_type']['enum'])==codes,'Supported task selectors differ'
-  for p in products:
-   code=p.get('task_type',p.get('type'));lo=p.get('min_numbers',p.get('min'));hi=p.get('max_numbers',p.get('max'))
-   assert 0<lo<=hi and p['min_billable_numbers']>=0, f'Invalid limits: {code}'
-   if 'x-product-limits' in spec:
-    assert spec['x-product-limits'][code]=={'product_id':p['product_id'],'min_items':lo,'max_items':hi,'min_billable_numbers':p['min_billable_numbers']}, f'OpenAPI limits differ: {code}'
-   fields=p.get('result_fields',p.get('fields'))
-   declared=spec.get('x-result-csv-columns',{}).get(code)
-   if declared is not None:assert declared==fields,f'CSV columns differ: {code}'
-   row=spec.get('components',{}).get('schemas',{}).get('ResultRow',{})
-   if len(products)==1 and 'x-csv-columns' in row:assert row['x-csv-columns']==fields,'CSV column order/case differs'
-   # Ensure both human and machine-readable documentation state the reviewed bounds.
-   expected=f'| `{code}` | {lo:,} | {hi:,} | {p["min_billable_numbers"]:,} |'
-   for filename in ['README.md','llms.txt']:
-    text=(ROOT/filename).read_text()
-    if 'x-product-limits' in spec:assert expected in text,f'{filename} limits differ: {code}'
+ assert m['mode']=='sync' and products
+ schema=spec['paths']['/v1/check']['post']['requestBody']['content']['application/json']['schema']
+ assert set(schema['properties']['service_type']['enum'])=={p['type'] for p in products}
+ result=spec['components']['schemas']['CheckResult']['properties']
+ assert set(result)=={key for p in products for key in p['fields']}
+ for p in products:
+  for filename in ['README.md','llms.txt']:
+   text=(ROOT/filename).read_text()
+   assert p['docs_url'] in text and 'NOT_FOUND' in text, filename
+ if 'avatar' in result:
+  assert result['avatar']['type']=='boolean'
+ if 'banned' in result:
+  assert result['banned']['type']=='boolean' and result['banned']['nullable']
  test=ROOT/'tests/test_contract.py'
  if test.exists():subprocess.run([sys.executable,str(test)],cwd=ROOT,check=True)
  print('Contract checks passed.')

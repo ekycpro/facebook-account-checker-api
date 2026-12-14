@@ -13,8 +13,14 @@
   },
   "mode": "sync",
   "endpoints": {
-    "check": { "method": "POST", "path": "/v1/check" },
-    "balance": { "method": "GET", "path": "/v1/balance" }
+    "check": {
+      "method": "POST",
+      "path": "/v1/check"
+    },
+    "balance": {
+      "method": "GET",
+      "path": "/v1/balance"
+    }
   },
   "products": [
     {
@@ -49,5 +55,5 @@
   "pricing_url": "https://ekycpro.com/pricing",
   "maintainer": "eKYC Pro",
   "license": "MIT",
-  "last_reviewed": "2026-08-18"
+  "last_reviewed": "2026-12-14"
 }

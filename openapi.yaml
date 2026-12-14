@@ -32,7 +32,7 @@ paths:
                 identifier: { type: string }
       responses:
         '200':
-          description: Determined result, or an unbilled undetermined result with success=false
+          description: Determined result, or an unbilled undetermined result with success=false and error=NOT_FOUND
           content:
             application/json:
               schema: { $ref: '#/components/schemas/CheckEnvelope' }
@@ -63,7 +63,7 @@ components:
         balance: { type: number, format: double }
     CheckEnvelope:
       type: object
-      required: [success, pricingStrategy, transactionId]
+      required: [success]
       properties:
         success: { type: boolean }
         data: { $ref: '#/components/schemas/CheckResult' }

@@ -22,7 +22,7 @@
 - Send JSON `POST /v1/check` with `service_type` and `identifier`.
 - A determined response has `success=true` and data fields `id`, `identifier`, `registered`, `billed`, `cost`, and `cost_usd`.
 - Top-level determined-response fields include `pricingStrategy` and `transactionId`.
-- An undetermined response has `success=false` and is not a confirmed negative result.
+- A NOT_FOUND response is inconclusive and unbilled.
 - Use `GET /v1/balance` to retrieve the current account balance.
 
 ## Security and usage
@@ -30,4 +30,4 @@
 - Never expose an API key in production browser code.
 - Process only identifiers you are authorized to verify.
 
-Last reviewed: 2026-08-18.
+Last reviewed: 2026-12-14.

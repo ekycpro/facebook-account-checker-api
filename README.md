@@ -73,6 +73,8 @@ The top-level response also contains `success`, `pricingStrategy`, and `transact
 
 ## How should errors and retries be handled?
 
+A `NOT_FOUND` response is inconclusive and unbilled. Keep it separate from a confirmed negative.
+
 | HTTP | Meaning | Recommended handling |
 |---:|---|---|
 | `200` | Determined result, or an undetermined result described by `success=false` | Accept only `success=true`; retry an undetermined result later if appropriate. |
@@ -125,4 +127,4 @@ Use this API only for identifiers you are authorized to process and comply with 
 
 ---
 
-*Last reviewed: 2026-08-18 · Maintained by eKYC Pro. Canonical product page: https://ekycpro.com/tools/facebook*
+*Last reviewed: 2026-12-14 · Maintained by eKYC Pro. Canonical product page: https://ekycpro.com/tools/facebook*
